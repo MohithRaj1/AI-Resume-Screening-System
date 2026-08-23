@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerLens AI — Intelligent Resume Screening & Job Recommendation Platform</title>
+  <meta name="description" content="State-of-the-art AI platform for automated resume screening, NLP skill extraction, multi-dimensional job matching, skill gap analysis, and personalized career roadmaps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-background">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <span class="brand-name">CareerLens<span class="brand-accent">AI</span></span>
+          <span class="brand-tag">Intelligence Platform</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="main-nav">
+        <button class="nav-tab active" data-tab="tab-upload" id="nav-upload-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Upload & Parse
+        </button>
+        <button class="nav-tab" data-tab="tab-profile" id="nav-profile-btn" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Candidate Profile
+        </button>
+        <button class="nav-tab" data-tab="tab-match" id="nav-match-btn" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Job Match Simulator
+        </button>
+        <button class="nav-tab" data-tab="tab-recommend" id="nav-recommend-btn" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          Job Recommendations
+        </button>
+        <button class="nav-tab" data-tab="tab-roadmap" id="nav-roadmap-btn" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          Skill Gap & Roadmap
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="engine-badge"><span class="pulse-dot"></span> AI Engine Online</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container main-content">
+
+    <!-- ==================== TAB 1: UPLOAD & OVERVIEW ==================== -->
+    <section id="tab-upload" class="tab-panel active">
+      <div class="hero-section">
+        <div class="hero-tag">NEXT-GEN AI RESUME SCREENING & CAREER INTELLIGENCE</div>
+        <h1 class="hero-title">Evaluate Resumes with <span class="gradient-text">Precision AI Matching</span></h1>
+        <p class="hero-subtitle">Upload any PDF, DOCX, or text resume to extract deep NLP skill profiles, benchmark against industry job roles, calculate ATS match scores, and generate custom learning roadmaps.</p>
+      </div>
+
+      <!-- Upload Grid -->
+      <div class="upload-grid">
+        <!-- Main Dropzone -->
+        <div class="card glass-card dropzone-card">
+          <div class="dropzone-area" id="dropzone-area">
+            <input type="file" id="file-input" accept=".pdf,.docx,.doc,.txt" class="file-input-hidden">
+            <div class="dropzone-content">
+              <div class="upload-icon-wrapper">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 12 15 15"></polyline>
+                </svg>
+              </div>
+              <h3 class="dropzone-title">Drag & Drop Your Resume</h3>
+              <p class="dropzone-desc">Supports PDF, DOCX, and TXT files (up to 10MB)</p>
+              <button type="button" class="btn btn-primary" id="browse-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                Browse Files
+              </button>
+              <div class="file-selected-badge" id="file-selected-badge" style="display: none;">
+                <span id="selected-filename">filename.pdf</span>
+                <button class="remove-file-btn" id="remove-file-btn">&times;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="paste-text-accordion">
+            <button class="accordion-toggle" id="paste-toggle-btn">
+              <span>Or Paste Raw Resume Text</span>
+              <svg class="chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body" id="paste-accordion-body" style="display: none;">
+              <textarea id="raw-resume-text" placeholder="Paste full resume text here..."></textarea>
+            </div>
+          </div>
+
+          <div class="card-footer-actions">
+            <button class="btn btn-glow btn-block" id="parse-resume-btn">
+              <span class="btn-spinner" id="parse-spinner" style="display: none;"></span>
+              <span class="btn-text">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                Analyze & Extract Resume
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sample Resumes & Features Sidebar -->
+        <div class="sample-resumes-container">
+          <div class="card glass-card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                1-Click Instant Demo Profiles
+              </h3>
+              <span class="badge badge-accent">Ready to test</span>
+            </div>
+            <p class="card-subtitle">Select a pre-built profile to immediately experience full screening, matching, and career roadmaps:</p>
+
+            <div class="sample-cards-list" id="sample-resumes-list">
+              <div class="sample-card-item" data-sample="ai_ml">
+                <div class="sample-icon ai-gradient">AI</div>
+                <div class="sample-meta">
+                  <div class="sample-name">Alex Rivera (AI & ML Engineer)</div>
+                  <div class="sample-skills">PyTorch • LLMs • RAG • AWS • FastAPI</div>
+                </div>
+                <button class="btn btn-sm btn-outline">Load</button>
+              </div>
+
+              <div class="sample-card-item" data-sample="fullstack">
+                <div class="sample-icon web-gradient">FS</div>
+                <div class="sample-meta">
+                  <div class="sample-name">Sarah Chen (Full-Stack Dev)</div>
+                  <div class="sample-skills">React • TypeScript • FastAPI • PostgreSQL</div>
+                </div>
+                <button class="btn btn-sm btn-outline">Load</button>
+              </div>
+
+              <div class="sample-card-item" data-sample="analyst">
+                <div class="sample-icon data-gradient">DA</div>
+                <div class="sample-meta">
+                  <div class="sample-name">Marcus Johnson (Data Analyst)</div>
+                  <div class="sample-skills">SQL • Power BI • Python • Tableau • EDA</div>
+                </div>
+                <button class="btn btn-sm btn-outline">Load</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Highlights Card -->
+          <div class="card glass-card feature-stats-card">
+            <div class="stat-mini-grid">
+              <div class="stat-mini-item">
+                <div class="stat-num gradient-text-cyan">1,500+</div>
+                <div class="stat-lbl">Categorized Skills</div>
+              </div>
+              <div class="stat-mini-item">
+                <div class="stat-num gradient-text-purple">TF-IDF</div>
+                <div class="stat-lbl">& Semantic Match</div>
+              </div>
+              <div class="stat-mini-item">
+                <div class="stat-num gradient-text-emerald">4-Phase</div>
+                <div class="stat-lbl">Learning Roadmap</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CANDIDATE PROFILE ==================== -->
+    <section id="tab-profile" class="tab-panel">
+      <!-- Profile Header Summary Banner -->
+      <div class="card glass-card profile-banner-card">
+        <div class="profile-banner-grid">
+          <div class="profile-avatar-wrapper">
+            <div class="profile-avatar" id="cand-avatar">CR</div>
+          </div>
+          <div class="profile-header-info">
+            <div class="profile-name-row">
+              <h2 class="profile-candidate-name" id="cand-name">Candidate Name</h2>
+              <span class="badge badge-success" id="cand-exp-level">Mid-Senior Level</span>
+            </div>
+            <div class="profile-contact-row" id="cand-contact-row">
+              <span class="contact-chip" id="cand-email"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> email@example.com</span>
+              <span class="contact-chip" id="cand-phone"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> (555) 000-0000</span>
+              <span class="contact-chip" id="cand-linkedin"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn</span>
+              <span class="contact-chip" id="cand-github"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> GitHub</span>
+            </div>
+            <p class="profile-summary-text" id="cand-summary">Candidate professional summary will be displayed here...</p>
+          </div>
+          <div class="ats-gauge-box">
+            <div class="gauge-wrapper">
+              <svg class="circular-chart" viewBox="0 0 36 36">
+                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="circle" id="ats-gauge-circle" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <text x="18" y="20.35" class="percentage" id="ats-gauge-text">85%</text>
+              </svg>
+            </div>
+            <div class="ats-gauge-label">ATS Resume Score</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Metrics & Categorized Skills Grid -->
+      <div class="profile-details-grid">
+        <!-- Left: Categorized Skills -->
+        <div class="card glass-card skills-breakdown-card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+              Extracted Skills (<span id="cand-total-skills-count">0</span> Identified)
+            </h3>
+          </div>
+          <div class="categorized-skills-container" id="cand-categorized-skills">
+            <!-- Dynamically populated skill categories -->
+          </div>
+        </div>
+
+        <!-- Right: Education, Projects, Experience Timeline -->
+        <div class="profile-side-column">
+          <!-- Experience & Stats Card -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                Experience & Roles
+              </h3>
+            </div>
+            <div class="experience-stat-highlight">
+              <span class="exp-years-val" id="cand-exp-years">4</span>
+              <span class="exp-years-lbl">Estimated Years in Tech</span>
+            </div>
+            <div class="detected-roles-list" id="cand-detected-roles">
+              <!-- Detected roles -->
+            </div>
+          </div>
+
+          <!-- Education Card -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                Education Credentials
+              </h3>
+            </div>
+            <div class="education-list" id="cand-education-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Projects & Certifications Card -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Certifications & Projects
+              </h3>
+            </div>
+            <div class="certifications-list" id="cand-certifications-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: JOB MATCH SIMULATOR ==================== -->
+    <section id="tab-match" class="tab-panel">
+      <div class="simulator-layout">
+        <!-- Left: Job Selector / Input -->
+        <div class="simulator-input-panel">
+          <div class="card glass-card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="22" y1="12" x2="18" y2="12"></line><line x1="6" y1="12" x2="2" y2="12"></line><line x1="12" y1="6" x2="12" y2="2"></line><line x1="12" y1="22" x2="12" y2="18"></line></svg>
+                Target Job Description
+              </h3>
+            </div>
+            
+            <div class="form-group">
+              <label for="preset-job-select">Select from Industry Presets:</label>
+              <select id="preset-job-select" class="form-control">
+                <option value="">-- Choose a Preset Job Role --</option>
+              </select>
+            </div>
+
+            <div class="form-divider"><span>OR ENTER CUSTOM JD</span></div>
+
+            <div class="form-group">
+              <label for="custom-job-title">Job Title / Role:</label>
+              <input type="text" id="custom-job-title" class="form-control" placeholder="e.g. Senior Machine Learning Engineer">
+            </div>
+
+            <div class="form-group">
+              <label for="custom-job-exp">Minimum Experience Required (Years):</label>
+              <input type="number" id="custom-job-exp" class="form-control" min="0" max="20" value="3">
+            </div>
+
+            <div class="form-group">
+              <label for="custom-job-desc">Job Description & Required Qualifications:</label>
+              <textarea id="custom-job-desc" class="form-control jd-textarea" rows="7" placeholder="Paste full job description with required skills, tools, and responsibilities..."></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="run-match-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              Run AI Match Evaluation
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Real-time Match Results -->
+        <div class="simulator-results-panel">
+          <!-- Overall Match Gauge & Verdict Card -->
+          <div class="card glass-card match-hero-card">
+            <div class="match-hero-grid">
+              <div class="match-score-gauge-box">
+                <div class="gauge-wrapper gauge-large">
+                  <svg class="circular-chart" viewBox="0 0 36 36">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle circle-match" id="match-gauge-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage percentage-large" id="match-gauge-text">0%</text>
+                  </svg>
+                </div>
+                <div class="match-score-label">Overall Match Score</div>
+              </div>
+
+              <div class="match-verdict-details">
+                <div class="verdict-tag-wrapper">
+                  <span class="badge badge-lg" id="match-verdict-badge">Run Match to Calculate</span>
+                </div>
+                <h3 class="matched-target-title" id="matched-target-title">Target Role Fit Analysis</h3>
+                <p class="match-summary-desc" id="match-summary-desc">Multi-vector analysis evaluates required skills, TF-IDF lexical overlap, and experience criteria.</p>
+
+                <!-- Sub-score Progress Bars -->
+                <div class="sub-score-bars">
+                  <div class="sub-score-item">
+                    <div class="sub-score-header">
+                      <span>Skill Match (50% wt)</span>
+                      <strong id="bar-skill-val">0%</strong>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill fill-cyan" id="bar-skill-fill" style="width: 0%;"></div></div>
+                  </div>
+
+                  <div class="sub-score-item">
+                    <div class="sub-score-header">
+                      <span>TF-IDF Content Similarity (25% wt)</span>
+                      <strong id="bar-tfidf-val">0%</strong>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill fill-purple" id="bar-tfidf-fill" style="width: 0%;"></div></div>
+                  </div>
+
+                  <div class="sub-score-item">
+                    <div class="sub-score-header">
+                      <span>Experience Alignment (15% wt)</span>
+                      <strong id="bar-exp-val">0%</strong>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill fill-emerald" id="bar-exp-fill" style="width: 0%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Matched vs Missing Skills Breakdown -->
+          <div class="skills-comparison-grid">
+            <!-- Matched Skills -->
+            <div class="card glass-card">
+              <div class="card-header">
+                <h4 class="card-title text-success">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  Matching Skills (<span id="matched-skills-count">0</span>)
+                </h4>
+              </div>
+              <div class="pills-container" id="matched-skills-pills">
+                <span class="empty-hint">No skills evaluated yet.</span>
+              </div>
+            </div>
+
+            <!-- Missing Skills -->
+            <div class="card glass-card">
+              <div class="card-header">
+                <h4 class="card-title text-danger">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                  Missing Required Skills (<span id="missing-skills-count">0</span>)
+                </h4>
+              </div>
+              <div class="pills-container" id="missing-skills-pills">
+                <span class="empty-hint">No skills evaluated yet.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Candidate Strengths Highlights -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <h4 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Candidate Strengths & Profile Highlights
+              </h4>
+            </div>
+            <ul class="strengths-list" id="match-strengths-list">
+              <li>Upload resume and run match to identify strengths.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: JOB RECOMMENDATIONS ==================== -->
+    <section id="tab-recommend" class="tab-panel">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Recommended Job Opportunities</h2>
+          <p class="section-subtitle">Ranked by AI match compatibility against candidate skills, experience level, and domain expertise.</p>
+        </div>
+        <div class="filter-controls">
+          <span class="filter-count" id="recommendations-count">Showing 0 matching jobs</span>
+        </div>
+      </div>
+
+      <div class="recommendations-grid" id="recommendations-container">
+        <!-- Dynamically rendered job cards -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SKILL GAP & ROADMAP ==================== -->
+    <section id="tab-roadmap" class="tab-panel">
+      <div class="roadmap-header-card card glass-card">
+        <div class="roadmap-header-grid">
+          <div>
+            <div class="hero-tag">AI CAREER INTELLIGENCE</div>
+            <h2 class="roadmap-title">Personalized Skill Gap & Learning Roadmap</h2>
+            <p class="roadmap-subtitle" id="roadmap-summary-text">Targeted step-by-step curriculum to bridge identified skill gaps and accelerate role qualification.</p>
+          </div>
+          <div class="roadmap-estimate-badge">
+            <span class="est-label">Estimated Time to Bridge Gap</span>
+            <span class="est-value" id="roadmap-est-time">4 - 6 Weeks</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Priority Skills to Learn Badges -->
+      <div class="card glass-card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+            Priority Skills to Master
+          </h3>
+        </div>
+        <div class="priority-skills-pills" id="roadmap-priority-skills">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Phased Learning Timeline -->
+      <div class="card glass-card">
+        <div class="card-header">
+          <h3 class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            Phased Curriculum & Milestones
+          </h3>
+        </div>
+        <div class="timeline-container" id="roadmap-phases-timeline">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Capstone Project Blueprints & Resume Tips -->
+      <div class="roadmap-extras-grid">
+        <div class="card glass-card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              Recommended Hands-On Projects
+            </h3>
+          </div>
+          <div class="projects-list" id="roadmap-projects-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="card glass-card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              ATS Optimization & Resume Tips
+            </h3>
+          </div>
+          <ul class="ats-tips-list" id="roadmap-resume-tips">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Notification Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <p>© 2026 CareerLens AI. Built with FastAPI, Scikit-Learn, and NLP.</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

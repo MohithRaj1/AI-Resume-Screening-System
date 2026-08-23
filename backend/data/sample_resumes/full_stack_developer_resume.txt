@@ -1,0 +1,37 @@
+SARAH CHEN
+Email: sarah.chen.dev@example.com | Phone: (512) 555-0143
+LinkedIn: linkedin.com/in/sarahchen-dev | GitHub: github.com/sarahchen-fullstack
+Location: Austin, TX
+
+PROFESSIONAL SUMMARY
+Dynamic Full-Stack Software Engineer with 3+ years of experience building modern web applications, microservices, and responsive client interfaces. Highly skilled in React, TypeScript, Next.js, Node.js, Python, PostgreSQL, and Docker containerization.
+
+TECHNICAL SKILLS
+- Frontend: JavaScript, TypeScript, React, Next.js, HTML5, CSS3, Tailwind CSS, Redux, Responsive Design, WebSockets, UI/UX
+- Backend & APIs: Node.js, Express.js, Python, FastAPI, Django, REST API, GraphQL, JWT, OAuth
+- Databases: PostgreSQL, MySQL, Redis, MongoDB, SQLAlchemy, Prisma
+- DevOps & Tools: Docker, Git, GitHub Actions, AWS, Linux, Postman, Jest, Agile
+
+WORK EXPERIENCE
+Full Stack Engineer | Velocity Apps Studio (2022 - Present)
+- Developed customer-facing web applications using React, Next.js, and TypeScript, improving Core Web Vitals score from 64 to 98.
+- Engineered scalable backend microservices with FastAPI and PostgreSQL, handling 2,000+ requests per second with sub-50ms latency.
+- Implemented real-time collaboration canvas using WebSockets and Redis Pub/Sub.
+- Configured automated CI/CD pipelines with GitHub Actions and Docker containers for zero-downtime deployments.
+
+Junior Software Developer | CodeWave Solutions (2021 - 2022)
+- Built interactive dashboard UI components in React and Tailwind CSS.
+- Designed relational database schemas in PostgreSQL and optimized complex SQL joins.
+- Participated in weekly sprint reviews, code reviews, and pair programming sessions.
+
+EDUCATION
+Bachelor of Technology in Computer Science and Engineering
+University of Texas at Austin (2017 - 2021)
+
+NOTABLE PROJECTS
+- DevFlow Collaborative Task Management App: Built a full-stack Next.js 14 and FastAPI application with real-time kanban boards and drag-and-drop support.
+- E-Commerce Microservices Engine: Designed a distributed store backend with Stripe payments, Redis caching, and PostgreSQL.
+
+CERTIFICATIONS
+- Meta Front-End Developer Professional Certificate
+- AWS Certified Cloud Practitioner

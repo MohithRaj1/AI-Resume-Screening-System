@@ -1,0 +1,41 @@
+ALEX RIVERA
+Email: alex.rivera.ai@example.com | Phone: (415) 555-0199
+LinkedIn: linkedin.com/in/alexrivera-ai | GitHub: github.com/alexrivera-ml
+Location: San Francisco, CA
+
+PROFESSIONAL SUMMARY
+Senior AI & Machine Learning Engineer with 4+ years of experience designing and deploying scalable deep learning architectures, Large Language Models (LLMs), RAG pipelines, and high-performance REST APIs. Proven expertise in PyTorch, Scikit-Learn, LangChain, vector databases, and AWS cloud infrastructure.
+
+TECHNICAL SKILLS
+- Programming Languages: Python, JavaScript, TypeScript, SQL, Bash
+- AI & Machine Learning: PyTorch, TensorFlow, Scikit-Learn, Hugging Face, Transformers, LLMs, Generative AI, RAG, Prompt Engineering, LangChain, LlamaIndex, Vector Databases, ChromaDB, Pinecone, Computer Vision, OpenCV, NLP, BERT
+- Cloud & DevOps: AWS, EC2, S3, Lambda, Docker, Kubernetes, CI/CD, GitHub Actions, Linux
+- Backend & Databases: FastAPI, Flask, PostgreSQL, Redis, REST API
+- Tools & Methodologies: Git, PyTest, MLflow, Weights & Biases, Agile, Scrum
+
+WORK EXPERIENCE
+Senior Machine Learning Engineer | CogniTech Solutions (2022 - Present)
+- Architected enterprise Retrieval-Augmented Generation (RAG) agent processing over 50,000 queries daily, reducing hallucinations by 42% and query latency by 35%.
+- Fine-tuned open-source LLMs (Llama-3, Mistral) using LoRA on proprietary enterprise datasets using PyTorch and Hugging Face.
+- Built automated model evaluation and deployment pipelines with MLflow and Docker on AWS ECS clusters.
+- Collaborated with product and frontend engineering teams to integrate async FastAPI backend endpoints.
+
+AI / Data Science Engineer | DataVanguard Inc. (2020 - 2022)
+- Developed end-to-end NLP classification pipelines for sentiment analysis and entity extraction using Scikit-Learn, BERT, and Spacy.
+- Engineered ETL pipelines in Python and PostgreSQL processing 10M+ customer engagement events weekly.
+- Reduced model inference time by 50% using ONNX runtime and PyTorch quantization.
+
+EDUCATION
+Master of Science in Computer Science (Specialization in AI/ML)
+Stanford University (2018 - 2020)
+
+Bachelor of Science in Computer Engineering
+University of California, Berkeley (2014 - 2018)
+
+KEY PROJECTS
+- Autonomous Multi-Agent Research Assistant: Built a LangChain & ChromaDB agent that crawls technical papers, generates synthesized summaries, and provides verifiable citations.
+- VisionPulse Real-Time Object Detector: Deployed a YOLOv8 and OpenCV pipeline on edge devices with 60 FPS real-time detection.
+
+CERTIFICATIONS
+- AWS Certified Solutions Architect - Associate
+- DeepLearning.AI TensorFlow Developer Specialization

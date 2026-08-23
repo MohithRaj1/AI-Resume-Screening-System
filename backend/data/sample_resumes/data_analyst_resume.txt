@@ -1,0 +1,36 @@
+MARCUS JOHNSON
+Email: marcus.j.analytics@example.com | Phone: (404) 555-0182
+LinkedIn: linkedin.com/in/marcusjohnson-data | GitHub: github.com/marcus-data
+Location: Atlanta, GA
+
+PROFESSIONAL SUMMARY
+Data Analyst with 2+ years of experience transforming complex datasets into actionable business intelligence, interactive KPI dashboards, and statistical models. Proficient in SQL, Python, Power BI, Tableau, Excel, and exploratory data analysis.
+
+TECHNICAL SKILLS
+- Analytics & BI: Power BI, Tableau, Advanced Excel, Data Visualization, Metabase, DAX, KPI Dashboards
+- Programming & Data Science: Python, SQL, Pandas, NumPy, Scikit-Learn, Exploratory Data Analysis, A/B Testing, Statistics
+- Databases: PostgreSQL, MySQL, BigQuery, Snowflake
+- Soft Skills: Data Storytelling, Cross-functional Collaboration, Business Acumen, Presentation
+
+WORK EXPERIENCE
+Data Analyst | Nexus Retail Group (2023 - Present)
+- Designed and maintained 15+ automated Power BI dashboards consumed by senior leadership to monitor $40M annual revenue streams.
+- Wrote high-efficiency SQL queries in BigQuery and PostgreSQL to extract, aggregate, and analyze multi-million-row sales datasets.
+- Executed A/B testing frameworks that increased digital checkout conversion rates by 8.4%.
+- Partnered with product and marketing teams to establish quarterly KPI forecasting models in Python.
+
+Junior Business Analyst | Apex Consulting (2022 - 2023)
+- Automated weekly Excel and PowerPoint reporting workflows using Python and Pandas, saving 12 analyst hours per week.
+- Built interactive customer churn segmentation models with Scikit-Learn and Pandas.
+
+EDUCATION
+Bachelor of Science in Information Systems & Business Analytics
+Georgia Institute of Technology (2018 - 2022)
+
+ACADEMIC & PERSONAL PROJECTS
+- Global E-Commerce Analytics Dashboard: Built an interactive Power BI dashboard analyzing customer lifetime value (LTV) and regional revenue trends.
+- Predictive Customer Churn Engine: Python model utilizing Pandas, NumPy, and Scikit-Learn achieving 86% recall on customer attrition.
+
+CERTIFICATIONS
+- Microsoft Certified: Power BI Data Analyst Associate
+- Google Data Analytics Professional Certificate
